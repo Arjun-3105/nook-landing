@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nook — Your browser remembers. (Open-Source Chromium Companion)</title>
+  <meta name="description" content="A local-first, open-source browser companion that quietly remembers unfinished tabs, reading scroll depth, and decaying bookmarks. Zero telemetry. Load unpacked in 60 seconds." />
+  <meta name="theme-color" content="#f8f6f0" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Nook — Your browser remembers." />
+  <meta property="og:description" content="Local-first, open-source browser companion for tab hoarders. Remembers scroll depth, decaying bookmarks, and unfinished work — zero telemetry." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nook — Your browser remembers." />
+  <meta name="twitter:description" content="Same curious mind. Fewer forgotten things. MIT open-source Chromium extension you can audit and load in 60 seconds." />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon32.png" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/icons/icon128.png" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("nook-site-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Nook Home">
+        <span class="brand-icon-wrap">
+          <img src="assets/icons/icon48.png" alt="Nook sprout logo" width="22" height="22" />
+        </span>
+        <span class="brand-name">Nook</span>
+        <span class="badge-mono hide-xs">v1.0.0 · MIT</span>
+      </a>
+
+      <nav class="topbar-actions" aria-label="Primary navigation">
+        <a href="#features" class="nav-link hide-sm">Features</a>
+        <a href="#install" class="nav-link hide-sm">Install</a>
+        <a href="#contribute" class="nav-link hide-sm">Open Source</a>
+
+        <button type="button" id="themeToggle" class="icon-btn press" aria-label="Switch theme" title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <a href="https://github.com/Arjun-3105/nook" target="_blank" rel="noopener noreferrer" class="btn btn-surface btn-sm press hide-xs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="btn-svg" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+          GitHub
+        </a>
+
+        <a href="#install" class="btn btn-primary btn-sm press">
+          Install Free ↓
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO SECTION -->
+    <section id="top" class="container hero-section" aria-label="Nook overview">
+      <div class="hero-grid">
+        <!-- Left Editorial Copy -->
+        <div class="hero-copy">
+          <div class="eyebrow-row anim-rise" style="--delay: 0ms;">
+            <span class="status-pill">
+              <span class="dot-live" aria-hidden="true"></span>
+              LOCAL-FIRST CHROMIUM COMPANION
+            </span>
+            <span class="pill-sage">
+              MIT OPEN SOURCE
+            </span>
+          </div>
+
+          <h1 class="hero-title" aria-label="Your browser remembers unfinished things">
+            <span class="line-clip"><span class="line-inner" style="--d: 40ms;">Your browser</span></span>
+            <span class="line-clip"><span class="line-inner serif-italic" style="--d: 110ms;">quietly remembers</span></span>
+            <span class="line-clip hero-line-morph">
+              <span class="line-inner" style="--d: 180ms;">
+                <span class="morph-slot" id="morphSlot" aria-live="polite">
+                  <span class="mark mark-sage morph-word is-active">unfinished tabs.</span>
+                  <span class="mark mark-amber morph-word">scroll depth.</span>
+                  <span class="mark mark-terracotta morph-word">old bookmarks.</span>
+                  <span class="mark mark-lavender morph-word">why you opened it.</span>
+                </span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-sub anim-rise" style="--delay: 240ms;">
+            Same curious mind. Fewer forgotten things. A cozy Chromium companion that saves your scroll position, fades stale bookmarks, and lets you declare tab bankruptcy —
+            <strong>100% on-device, zero store tracking, 60-second setup.</strong>
+          </p>
+
+          <div class="hero-cta-row anim-rise" style="--delay: 300ms;">
+            <a href="https://github.com/Arjun-3105/nook/archive/refs/heads/main.zip" class="btn btn-primary btn-lg press">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="btn-svg" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Extension (.zip)
+            </a>
+            <a href="#install" class="btn btn-surface btn-lg press">
+              60s Manual Setup ↓
+            </a>
+            <a href="https://github.com/Arjun-3105/nook" target="_blank" rel="noopener noreferrer" class="btn btn-surface btn-lg press">
+              ★ Star on GitHub
+            </a>
+          </div>
+
+          <p class="install-note anim-rise" style="--delay: 340ms;">
+            Works on <strong>Chrome</strong>, <strong>Brave</strong>, <strong>Arc</strong>, <strong>Edge</strong> &amp; <strong>Vivaldi</strong> · No Chrome Web Store account or approval middleman.
+          </p>
+
+          <dl class="hero-stats anim-rise" style="--delay: 380ms;">
+            <div class="stat-cell">
+              <dt class="stat-label">CREATURE MOODS</dt>
+              <dd class="stat-val" data-count="32">32</dd>
+            </div>
+            <div class="stat-cell">
+              <dt class="stat-label">CLOUD TELEMETRY</dt>
+              <dd class="stat-val" data-count="0">0</dd>
+            </div>
+            <div class="stat-cell">
+              <dt class="stat-label">MANUAL SETUP</dt>
+              <dd class="stat-val">60s</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right Interactive Habitat Card (Jellykit-inspired yellow tactile box) -->
+        <aside class="habitat-card anim-rise" style="--delay: 120ms;" aria-label="Interactive Nook companion preview">
+          <div class="habitat-top">
+            <span class="habitat-tag">
+              <span class="dot-live" aria-hidden="true"></span>
+              INTERACTIVE DEMO
+            </span>
+            <span class="habitat-badge" id="tabCounterBadge">12 OPEN TABS</span>
+          </div>
+
+          <div class="habitat-stage">
+            <button type="button" id="pokeCreatureBtn" class="creature-stage-btn" aria-label="Poke Nook creature to cycle reaction">
+              <img id="demoCreatureImg" src="assets/creature/happy.png" alt="Nook companion in happy mood" class="creature-sprite" width="132" height="132" />
+              <span class="poke-hint">Click to poke</span>
+            </button>
+
+            <div class="speech-bubble" id="demoSpeechBubble">
+              <span class="speech-mood-tag" id="demoMoodTag">MOOD · HAPPY</span>
+              <p class="speech-text" id="demoSpeechText">All quiet for now. You're actually on top of your tabs today.</p>
+            </div>
+          </div>
+
+          <div class="habitat-controls">
+            <p class="controls-label">TRIGGER A REAL BROWSER MOMENT:</p>
+            <div class="moment-pills" role="group" aria-label="Browser moment presets">
+              <button type="button" class="moment-btn is-active" data-moment="tidy">😌 Tidy (12 tabs)</button>
+              <button type="button" class="moment-btn" data-moment="overload">😱 73 Tabs Open</button>
+              <button type="button" class="moment-btn" data-moment="reading">📖 Saved Scroll (64%)</button>
+              <button type="button" class="moment-btn" data-moment="decay">🍂 42-Day Bookmark</button>
+              <button type="button" class="moment-btn" data-moment="night">🛌 Midnight Scroll</button>
+            </div>
+          </div>
+
+          <div class="habitat-footer">
+            <button type="button" id="demoBankruptcyBtn" class="btn btn-ink btn-md press">
+              ⏳ Declare Tab Bankruptcy
+            </button>
+            <span class="local-chip">100% ON-DEVICE</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KINETIC TICKER STRIP -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <span>LOCAL-FIRST MEMORY</span>
+        <span class="sep">✦</span>
+        <span>ZERO TELEMETRY</span>
+        <span class="sep">✦</span>
+        <span>32 CREATURE MOODS</span>
+        <span class="sep">✦</span>
+        <span>RETURN POINT SCROLL JUMP</span>
+        <span class="sep">✦</span>
+        <span>DECAYING BOOKMARKS</span>
+        <span class="sep">✦</span>
+        <span>TAB BANKRUPTCY</span>
+        <span class="sep">✦</span>
+        <span>MANIFEST V3 · MIT OPEN SOURCE</span>
+        <span class="sep">✦</span>
+        <span>LOCAL-FIRST MEMORY</span>
+        <span class="sep">✦</span>
+        <span>ZERO TELEMETRY</span>
+        <span class="sep">✦</span>
+        <span>32 CREATURE MOODS</span>
+        <span class="sep">✦</span>
+        <span>RETURN POINT SCROLL JUMP</span>
+        <span class="sep">✦</span>
+        <span>DECAYING BOOKMARKS</span>
+        <span class="sep">✦</span>
+        <span>TAB BANKRUPTCY</span>
+        <span class="sep">✦</span>
+        <span>MANIFEST V3 · MIT OPEN SOURCE</span>
+        <span class="sep">✦</span>
+      </div>
+    </div>
+
+    <!-- THESIS / WHY NOOK -->
+    <section class="container section-block" aria-labelledby="thesis-heading">
+      <div class="section-head">
+        <p class="section-eyebrow">THE PROBLEM WITH 60+ OPEN TABS</p>
+        <h2 id="thesis-heading" class="section-title split-reveal">
+          STOP TREATING YOUR BROWSER LIKE A GUILT PILE.
+        </h2>
+        <p class="section-lead">
+          You don't leave tabs open because you're messy. You leave them open because you're afraid you'll forget <em>why</em> they mattered.
+        </p>
+      </div>
+
+      <div class="thesis-grid">
+        <article class="card card-coral reveal-card" style="--delay: 0ms;">
+          <div class="card-kicker">01 · PASSIVE MEMORY</div>
+          <h3>Remembers without nagging</h3>
+          <p>Nook quietly watches scroll depth, opener chains, and stale bookmarks in <code>chrome.storage.local</code> — speaking up only when a moment is genuinely helpful.</p>
+        </article>
+
+        <article class="card card-mint reveal-card" style="--delay: 70ms;">
+          <div class="card-kicker">02 · GUILT-FREE RESET</div>
+          <h3>Tab Bankruptcy in one click</h3>
+          <p>Overwhelmed by 70 tabs? Tuck every open tab into a safe, searchable archive session and start with a clean slate — zero data lost, restore anytime.</p>
+        </article>
+
+        <article class="card card-lavender reveal-card" style="--delay: 140ms;">
+          <div class="card-kicker">03 · AUDITABLE CODE</div>
+          <h3>No black-box store binary</h3>
+          <p>Installed straight from source via Developer Mode. No minified tracker scripts, no remote endpoints, and automatic exclusions for banking &amp; auth pages.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CORE FEATURES -->
+    <section id="features" class="container section-block" aria-labelledby="features-heading">
+      <div class="section-head">
+        <p class="section-eyebrow">WHAT LIVES INSIDE NOOK</p>
+        <h2 id="features-heading" class="section-title split-reveal">
+          SIX QUIET SUPERPOWERS FOR CURIOUS MINDS.
+        </h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card reveal-card" data-accent="yellow">
+          <div class="bento-top">
+            <span class="bento-num">01</span>
+            <span class="bento-tag">RETURN POINT</span>
+          </div>
+          <h3>Jump straight back to your scroll line</h3>
+          <p>Nook saves your exact reading depth on long articles, docs, and threads. Click <strong>Jump Back ↗</strong> and it reopens the tab, glides to your paragraph, and pulses an emerald eye-line marker.</p>
+        </article>
+
+        <article class="bento-card reveal-card" data-accent="coral">
+          <div class="bento-top">
+            <span class="bento-num">02</span>
+            <span class="bento-tag">DECAYING BOOKMARKS</span>
+          </div>
+          <h3>Watch forgotten bookmarks age honestly</h3>
+          <p>Bookmarks pass through 4 visual stages: <strong>🍃 Fresh (0–7d)</strong>, <strong>🍂 Aging (7–30d)</strong>, <strong>🥀 Faded (30–60d)</strong>, and <strong>🍂 Decayed (60d+)</strong>. Revive them, snooze, or lock them as 🌲 Evergreen.</p>
+        </article>
+
+        <article class="bento-card reveal-card" data-accent="mint">
+          <div class="bento-top">
+            <span class="bento-num">03</span>
+            <span class="bento-tag">BENTO TO-DO &amp; NOTES</span>
+          </div>
+          <h3>"Why did I open this tab?"</h3>
+          <p>Attach a 1-line micro-mission directly to any active tab and organize your day inside the built-in Bento board (Big Goal, Supporting Tasks, Micro Tab Tasks).</p>
+        </article>
+
+        <article class="bento-card reveal-card" data-accent="lavender">
+          <div class="bento-top">
+            <span class="bento-num">04</span>
+            <span class="bento-tag">CLUSTERING &amp; FOLD</span>
+          </div>
+          <h3>Accordion Fold &amp; research threads</h3>
+          <p>Group related tabs by opener chain or domain in 1 click, then fold tab groups tightly out of sight while keeping every page alive in memory.</p>
+        </article>
+
+        <article class="bento-card reveal-card" data-accent="acid">
+          <div class="bento-top">
+            <span class="bento-num">05</span>
+            <span class="bento-tag">INSTANT SEARCH · /</span>
+          </div>
+          <h3>Press <kbd>/</kbd> to find anything</h3>
+          <p>One instant search bar inside the popup scans open tabs, saved Return Points, archived sessions, bookmarks, and your Bento tasks in real time.</p>
+        </article>
+
+        <article class="bento-card reveal-card" data-accent="blue">
+          <div class="bento-top">
+            <span class="bento-num">06</span>
+            <span class="bento-tag">SLEEP MODE &amp; SHARE</span>
+          </div>
+          <h3>Midnight rabbit-hole protection</h3>
+          <p>Late at night, Nook pulls up its leaf blanket, nudges you to rest, queues articles for morning, and lets you export a crisp Terrarium snapshot card.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CREATURE MOODS STRIP -->
+    <section class="container section-block" aria-labelledby="moods-heading">
+      <div class="moods-panel">
+        <div class="moods-head">
+          <div>
+            <p class="section-eyebrow">PERSONALITY LAYER</p>
+            <h2 id="moods-heading" class="section-title-sm split-reveal">
+              32 HAND-CRAFTED MOODS THAT REACT TO YOUR BROWSER.
+            </h2>
+          </div>
+          <span class="pill-mint">Hover or tap any sprite</span>
+        </div>
+
+        <div class="moods-grid">
+          <div class="mood-tile"><img src="assets/creature/default.png" alt="Default mood" loading="lazy" /><span>Default</span></div>
+          <div class="mood-tile"><img src="assets/creature/happy.png" alt="Happy mood" loading="lazy" /><span>Happy</span></div>
+          <div class="mood-tile"><img src="assets/creature/curious.png" alt="Curious mood" loading="lazy" /><span>Curious</span></div>
+          <div class="mood-tile"><img src="assets/creature/focused.png" alt="Focused mood" loading="lazy" /><span>Focused</span></div>
+          <div class="mood-tile"><img src="assets/creature/reading.png" alt="Reading mood" loading="lazy" /><span>Reading</span></div>
+          <div class="mood-tile"><img src="assets/creature/thinking.png" alt="Thinking mood" loading="lazy" /><span>Thinking</span></div>
+          <div class="mood-tile"><img src="assets/creature/proud.png" alt="Proud mood" loading="lazy" /><span>Proud</span></div>
+          <div class="mood-tile"><img src="assets/creature/cheering.png" alt="Cheering mood" loading="lazy" /><span>Cheering</span></div>
+          <div class="mood-tile"><img src="assets/creature/excited.png" alt="Excited mood" loading="lazy" /><span>Excited</span></div>
+          <div class="mood-tile"><img src="assets/creature/sleepy.png" alt="Sleepy mood" loading="lazy" /><span>Sleepy</span></div>
+          <div class="mood-tile"><img src="assets/creature/shocked.png" alt="Shocked mood" loading="lazy" /><span>70+ Tabs!</span></div>
+          <div class="mood-tile"><img src="assets/creature/decaying.png" alt="Decaying mood" loading="lazy" /><span>Decaying</span></div>
+          <div class="mood-tile"><img src="assets/creature/revived.png" alt="Revived mood" loading="lazy" /><span>Revived</span></div>
+          <div class="mood-tile"><img src="assets/creature/love.png" alt="Love mood" loading="lazy" /><span>Love</span></div>
+          <div class="mood-tile"><img src="assets/creature/bored.png" alt="Bored mood" loading="lazy" /><span>Bored</span></div>
+          <div class="mood-tile"><img src="assets/creature/content.png" alt="Content mood" loading="lazy" /><span>Content</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN MANUAL INSTALL SECTION (NO CHROME WEB STORE LINK) -->
+    <section id="install" class="container section-block" aria-labelledby="install-heading">
+      <div class="install-box">
+        <div class="install-header">
+          <div>
+            <p class="section-eyebrow">MANUAL LOAD UNPACKED · NO STORE TRACKING</p>
+            <h2 id="install-heading" class="section-title split-reveal">
+              INSTALL IN <span class="mark mark-yellow">60 SECONDS.</span>
+            </h2>
+            <p class="section-lead">
+              Nook is distributed directly as open-source code instead of through the Chrome Web Store. Download once, inspect the files if you want, and load it into any Chromium browser.
+            </p>
+          </div>
+
+          <div class="browser-switcher" role="tablist" aria-label="Select your browser">
+            <button type="button" class="browser-tab is-active" data-browser="chrome" data-url="chrome://extensions">Chrome</button>
+            <button type="button" class="browser-tab" data-browser="brave" data-url="brave://extensions">Brave</button>
+            <button type="button" class="browser-tab" data-browser="arc" data-url="arc://extensions">Arc</button>
+            <button type="button" class="browser-tab" data-browser="edge" data-url="edge://extensions">Edge</button>
+          </div>
+        </div>
+
+        <!-- Download Strip -->
+        <div class="download-methods">
+          <div class="method-card method-zip">
+            <div class="method-head">
+              <span class="method-badge">OPTION A · EASIEST</span>
+              <span class="method-sub">No terminal required</span>
+            </div>
+            <h3>Download &amp; Extract ZIP</h3>
+            <p>Grabs the latest <code>main</code> snapshot straight from GitHub. Unzip it to get the <code>nook-main</code> folder.</p>
+            <a href="https://github.com/Arjun-3105/nook/archive/refs/heads/main.zip" class="btn btn-primary btn-md press">
+              ⬇ Download nook-main.zip
+            </a>
+          </div>
+
+          <div class="method-card method-git">
+            <div class="method-head">
+              <span class="method-badge">OPTION B · DEVELOPERS</span>
+              <span class="method-sub">Easy <code>git pull</code> updates</span>
+            </div>
+            <h3>Clone via Git</h3>
+            <p>Best if you plan to tweak the UI, customize moods, or send a pull request back upstream.</p>
+            <div class="copy-cmd-row">
+              <code id="gitCloneCmd">git clone https://github.com/Arjun-3105/nook.git</code>
+              <button type="button" class="btn btn-surface btn-sm press copy-btn" data-copy-target="gitCloneCmd">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Clean Steps -->
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-num">STEP 01</div>
+            <h4>Unzip the folder</h4>
+            <p>Extract <code>nook-main.zip</code> (or open your cloned <code>nook</code> folder). Confirm you see <code>manifest.json</code> inside that folder. Keep this folder on your disk — your browser reads from it.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-num">STEP 02</div>
+            <h4>Open Extensions page</h4>
+            <p>Browsers block clicking internal <code>chrome://</code> links from websites. Copy this address and paste it into a new tab's URL bar:</p>
+            <div class="copy-cmd-row">
+              <code id="browserExtUrl">chrome://extensions</code>
+              <button type="button" class="btn btn-primary btn-sm press copy-btn" data-copy-target="browserExtUrl">Copy URL</button>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-num">STEP 03</div>
+            <h4>Turn on Developer mode</h4>
+            <p>Look at the <strong>top-right corner</strong> of the Extensions page and toggle <strong>Developer mode</strong> to <strong>ON</strong>. This unlocks local unpacked extensions.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-num">STEP 04</div>
+            <h4>Click "Load unpacked" &amp; Pin</h4>
+            <p>Click <strong>Load unpacked</strong> (top-left), select the folder containing <code>manifest.json</code>, then click the toolbar puzzle icon and <strong>Pin 📌 Nook</strong>.</p>
+          </li>
+        </ol>
+
+        <div class="install-tips">
+          <div class="tip-pill"><strong>🔄 Updating later:</strong> Pull or download the latest ZIP into the same folder, then click <strong>Reload ↻</strong> on Nook's card in <code id="browserExtUrlInline">chrome://extensions</code>.</div>
+          <div class="tip-pill"><strong>⌨️ Quick launch:</strong> Click the 🌱 toolbar icon anytime, or press <kbd>/</kbd> inside the popup to jump straight into universal search.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN SOURCE & CONTRIBUTE SECTION -->
+    <section id="contribute" class="container section-block" aria-labelledby="contribute-heading">
+      <div class="oss-grid">
+        <div class="oss-left">
+          <p class="section-eyebrow">OPEN SOURCE · MIT LICENSE</p>
+          <h2 id="contribute-heading" class="section-title split-reveal">
+            ZERO BUILD STEP.<br />BUILT FOR <span class="mark mark-mint">CONTRIBUTORS.</span>
+          </h2>
+          <p class="section-lead">
+            No Webpack, no Vite, no 400MB <code>node_modules</code>. Nook is pure vanilla HTML, CSS, and Manifest V3 JavaScript — edit any file, hit Reload, and see it live in 1 second.
+          </p>
+
+          <div class="oss-actions">
+            <a href="https://github.com/Arjun-3105/nook" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-lg press">
+              ★ Star &amp; Fork on GitHub
+            </a>
+            <a href="https://github.com/Arjun-3105/nook/issues" target="_blank" rel="noopener noreferrer" class="btn btn-surface btn-lg press">
+              Open Issues / Ideas ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="oss-right">
+          <div class="repo-tree-card">
+            <div class="repo-tree-bar">
+              <span>📁 Arjun-3105/nook</span>
+              <span class="badge-mono">PLAIN JS · MV3</span>
+            </div>
+            <pre class="repo-tree"><code>nook/
+├── manifest.json          <span class="c-muted"># MV3 permissions &amp; entrypoints</span>
+├── background/
+│   └── service_worker.js  <span class="c-muted"># Tab observation &amp; alarms</span>
+├── content/
+│   └── nook_widget.js     <span class="c-muted"># Return Point &amp; on-page creature</span>
+├── popup/
+│   ├── popup.html         <span class="c-muted"># Bento board, search &amp; mood UI</span>
+│   └── popup.js           <span class="c-muted"># Sessions, decay &amp; bankruptcy</span>
+├── shared/
+│   ├── clustering.js      <span class="c-muted"># Domain &amp; research chain logic</span>
+│   └── storage.js         <span class="c-muted"># 100% chrome.storage.local</span>
+└── assets/creature/       <span class="c-muted"># 32+ mood sprites</span></code></pre>
+
+            <div class="contrib-ideas">
+              <p class="controls-label">GOOD FIRST CONTRIBUTIONS:</p>
+              <div class="idea-tags">
+                <span>🎨 New mood sprites &amp; dialogue</span>
+                <span>🧠 Smarter research clustering</span>
+                <span>⌨️ Custom keyboard shortcuts</span>
+                <span>🌍 i18n &amp; accessibility</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icons/icon32.png" alt="" width="20" height="20" />
+        <span><strong>NOOK</strong> — Your browser remembers.</span>
+        <span class="badge-mono">MIT LICENSE</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Arjun-3105/nook" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Arjun-3105/nook/archive/refs/heads/main.zip">Download ZIP</a>
+        <a href="#install">Install Steps</a>
+        <a href="#contribute">Contribute</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
